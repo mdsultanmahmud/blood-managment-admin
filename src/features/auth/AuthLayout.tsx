@@ -24,7 +24,7 @@ export function AuthLayout({
           />
           <div className="min-w-0 leading-tight">
             <p className="truncate text-[15px] font-semibold text-neutral-950">
-              {site.company.title}
+              {site.company.name}
             </p>
             <p className="truncate text-xs text-neutral-500">{site.app.name}</p>
           </div>

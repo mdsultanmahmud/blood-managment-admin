@@ -124,7 +124,7 @@ function SidebarHeader({ collapsed, children }: { collapsed: boolean; children?:
         {!collapsed && (
           <span className="min-w-0 leading-tight">
             <span className="block truncate text-[15px] font-semibold tracking-[-0.01em] text-neutral-950">
-              {site.company.title}
+              {site.company.name}
             </span>
             <span className="block truncate text-[11.5px] text-neutral-500">{site.app.name}</span>
           </span>

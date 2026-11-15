@@ -5,7 +5,7 @@ import type { SiteState } from '@/context/siteState';
 export const SITE: Site = {
   company: {
     name: 'Club 71',
-    title: 'Club 71',
+    faviconUrl: null,
     logoUrl: '/api/v1/company/site/logo?origin=http%3A%2F%2Froktolife.localhost%3A5174&v=1',
   },
   app: { name: 'Social Club Management', slug: 'social_club_management' },

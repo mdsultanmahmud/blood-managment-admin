@@ -42,4 +42,24 @@ describe('SiteGate', () => {
     expect(await screen.findByText('inside')).toBeInTheDocument();
     expect(document.title).toBe('Club 71 · Social Club Management');
   });
+
+  it('uses the company favicon for the tab icon, and the logo when there is none', async () => {
+    const icon = () => document.querySelector<HTMLLinkElement>('link[rel="icon"]')?.href ?? '';
+    vi.mocked(siteApi.get).mockResolvedValue({
+      ...SITE,
+      company: { ...SITE.company, faviconUrl: '/api/v1/company/site/favicon?v=9' },
+    });
+    const first = renderGate();
+    expect(await screen.findByText('inside')).toBeInTheDocument();
+    expect(icon()).toContain('/site/favicon?v=9');
+    first.unmount();
+
+    vi.mocked(siteApi.get).mockResolvedValue({
+      ...SITE,
+      company: { ...SITE.company, faviconUrl: null },
+    });
+    renderGate();
+    expect(await screen.findByText('inside')).toBeInTheDocument();
+    expect(icon()).toContain('/site/logo');
+  });
 });

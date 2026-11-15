@@ -2,7 +2,12 @@ import { z } from 'zod';
 
 /** GET /site: the company and app behind this admin URL. */
 export const siteSchema = z.object({
-  company: z.object({ name: z.string(), title: z.string(), logoUrl: z.string() }),
+  company: z.object({
+    name: z.string(),
+    logoUrl: z.string(),
+    /** Null (or missing on an older server) when the company has no favicon. */
+    faviconUrl: z.string().nullable().optional(),
+  }),
   app: z.object({ name: z.string(), slug: z.string() }),
   themeKey: z.string().nullable(),
   languages: z.array(z.string()).min(1),

@@ -27,8 +27,9 @@ export function SiteProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!data) return;
     void applyLanguage(data.languages, data.defaultLanguage);
-    document.title = `${data.company.title} · ${data.app.name}`;
-    setFavicon(apiUrl(data.company.logoUrl));
+    document.title = `${data.company.name} · ${data.app.name}`;
+    // The company's own favicon when it has one; otherwise its logo.
+    setFavicon(apiUrl(data.company.faviconUrl ?? data.company.logoUrl));
   }, [data]);
 
   const value = useMemo<SiteState>(

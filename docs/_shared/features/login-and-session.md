@@ -8,7 +8,7 @@
 
 ## Behaviour
 
-1. **Site gate.** On load the app calls `GET /api/v1/company/site?origin=<window.location.origin>`. The answer gives the company title and logo, the theme key, the languages and the default language. An unknown address shows a "site not found" page; other errors show a retry state. The browser tab title becomes "<company title> · <app name>" and the favicon becomes the company logo.
+1. **Site gate.** On load the app calls `GET /api/v1/company/site?origin=<window.location.origin>`. The answer gives the company name, logo and favicon (optional), the theme key, the languages and the default language. An unknown address shows a "site not found" page; other errors show a retry state. The browser tab title becomes "<company name> · <app name>" and the favicon becomes the company favicon, or the logo when there is none.
 2. **Theme.** The theme key picks the look; an unknown key falls back to `roktolife`. The last key is cached in `localStorage` (`bm.themeKey`) so the first paint is already themed.
 3. **Session restore.** A silent `POST /auth/refresh` (httpOnly cookie `co_rt`) runs on load. If it succeeds, `GET /me` and `GET /me/navigation` fill permissions and the sidebar; if not, the visitor goes to `/login?next=<path>`.
 4. **Login.** Email and password, plus `origin: window.location.origin`, go to `POST /auth/login`. Every failure shows the same generic message. After success the user lands on `next` (sanitised so it cannot leave the site) or the first menu entry.

@@ -25,7 +25,7 @@ React 19, Vite, TypeScript, react-router 8, TanStack Query, Tailwind 4 (in-house
 
 | Feature | Status | Where in code | Notes |
 | --- | --- | --- | --- |
-| Site gate and theme by origin | Implemented | `features/status/SiteGate`, `themes/SiteTheme` | `GET /api/v1/company/site?origin=<own origin>`; unknown site shows SiteNotFoundPage; the tab title is "<company title> · <app name>" and the favicon is the company logo |
+| Site gate and theme by origin | Implemented | `features/status/SiteGate`, `themes/SiteTheme` | `GET /api/v1/company/site?origin=<own origin>`; unknown site shows SiteNotFoundPage; the tab title is "<company name> · <app name>" and the favicon is the company favicon, or its logo when it has none |
 | Login and session | Implemented | `features/auth` | Sends `window.location.origin` at login; silent refresh by cookie on load |
 | Dashboard | Implemented | `features/dashboard` | Stats, latest requests, stock bars, recent donors |
 | Blood requests | Implemented | `features/requests` | Grid, create, edit, verify, fulfil, reject, delete |
